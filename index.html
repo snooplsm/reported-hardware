@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102e3c">
+  <meta name="description" content="Rotate the Reported R20 camera, open the enclosure and compare two cube and two cylinder layouts.">
+  <title>Reported R20 · 3D hardware viewer</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr);
+      font: 14px/1.4 system-ui, sans-serif; color: #183545; background: #f0f5f7 }
+    header { background: #102e3c; padding-top: env(safe-area-inset-top) }
+    nav { max-width: 1640px; margin: auto; display: flex; align-items: center; gap: 4px;
+      padding: 7px max(10px, 3.5vw, env(safe-area-inset-right)) 7px max(10px, 3.5vw, env(safe-area-inset-left)) }
+    a { color: #00675b; text-underline-offset: 3px }
+    nav a { padding: 9px 13px; display: flex; gap: 8px; align-items: center; justify-content: center;
+      font-size: 14px; color: #e6f1f2; font-weight: 600; border-radius: 7px; text-decoration: none }
+    nav a:hover { background: #274a59 }
+    nav a[aria-current] { background: #b4f2e1; color: #083e39 }
+    nav a:focus-visible { outline: 2px solid #ffda99; outline-offset: 1px }
+    nav a:last-child { margin-left: auto; font-weight: 500 }
+    svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round }
+    main { min-height: 0; position: relative }
+    iframe { width: 100%; height: 100%; display: block; border: 0 }
+    #notice { position: absolute; inset: 0; background: #f0f5f7; text-align: center; padding: 10vh 16px; overflow: auto }
+    #notice img { width: min(94%, 620px); display: block; margin: 16px auto; border-radius: 12px }
+    [hidden] { display: none }
+    @media (max-width: 530px) {
+      nav { padding-block: 5px }
+      nav a { padding: 10px 8px; font-size: 13px; gap: 5px }
+      nav a:last-child { padding-inline: 4px }
+      svg { width: 17px; height: 17px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Enclosure">
+      <a id="cube" href="./">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12M3 7l9 5 9-5"/></svg>
+        Cube
+      </a>
+      <a id="cylinders" href="?model=cylinders">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3.5"/><path d="M4.5 6v12c0 4.7 15 4.7 15 0V6"/></svg>
+        Cylinders
+      </a>
+      <a href="https://github.com/snooplsm/reported-hardware" target="_blank" rel="noopener">
+        Design files
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <iframe id="viewer" title="Interactive Reported R20 enclosure" allow="fullscreen"></iframe>
+    <div id="notice" role="status">
+      <noscript>Enable JavaScript to use the interactive viewer. <a href="cube-study/device.png">See a still image</a>.</noscript>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const cylinder = params.get("model") === "cylinders";
+    const original = cylinder && params.get("rev") === "F";
+    const folder = cylinder ? "rev-f-stack" : "cube-study";
+    const view = new URL(folder + "/viewer.html", location.href);
+    if (cylinder) view.searchParams.set("rev", original ? "F" : "stack");
+    else if (params.get("side") === "58") view.searchParams.set("side", "58");
+    const hashes = cylinder ? ["#inside", "#compare", "#power", "#led", "#model"] : ["#inside", "#model"];
+    if (hashes.includes(location.hash)) view.hash = location.hash;
+    document.getElementById(cylinder ? "cylinders" : "cube").setAttribute("aria-current", "page");
+    const frame = document.getElementById("viewer");
+    const notice = document.getElementById("notice");
+    notice.textContent = "Loading the R20 model…";
+    const direct = document.createElement("a");
+    direct.href = view.href;
+    direct.textContent = "Open viewer directly";
+    const timeout = setTimeout(() => notice.append(" ", direct), 9000);
+    frame.addEventListener("load", () => {
+      clearTimeout(timeout);
+      const doc = frame.contentDocument;
+      if (!doc?.getElementById("board")) {
+        notice.textContent = "The viewer could not load. ";
+        notice.append(direct);
+        return;
+      }
+      notice.hidden = true;
+      if (!doc.querySelector("#parts input")) {
+        // Leave the cylinder diagrams accessible even when WebGL is disabled.
+        const panel = doc.getElementById(cylinder ? "compare" : "power");
+        const imageFolder = original ? "rev-f" : folder;
+        const still = doc.createElement("section");
+        still.className = "plate";
+        still.innerHTML = '<div class="pins">WebGL is unavailable. These images show the closed and open enclosure.</div>';
+        for (const file of ["device", original ? "internals" : "inside"]) {
+          const image = doc.createElement("img");
+          image.src = new URL(imageFolder + "/" + file + ".png", location.href);
+          image.alt = "R20 " + file;
+          still.append(image);
+        }
+        panel.before(still);
+        if (!cylinder) {
+          panel.hidden = true;
+          doc.querySelector("nav[aria-label='Cube size']").hidden = true;
+        }
+      }
+    });
+    // Apply deep links even when only the fragment changes on an open page.
+    window.addEventListener("hashchange", () => {
+      if (hashes.includes(location.hash) || !location.hash) location.reload();
+    });
+    frame.src = view.href;
+  </script>
+</body>
+</html>

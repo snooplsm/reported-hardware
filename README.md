@@ -1,5 +1,7 @@
 # Reported Hardware
 
+**[Open the 3D cube viewer](https://snooplsm.github.io/reported-hardware/)** · **[Explore the cylinders](https://snooplsm.github.io/reported-hardware/?model=cylinders)** · [Compare cylinder lengths](https://snooplsm.github.io/reported-hardware/?model=cylinders#compare)
+
 The **R20** is a proposed exterior license plate camera with onboard processing, storage, GPS, Wi-Fi and LTE. One cable carries switched 12 V and return. These design studies explore how to fit the optics, infrared emitters, internal antennas and power circuitry into a grille-mounted enclosure.
 
 **Engineering status** · The models support packaging reviews and budgetary quotes. The main and camera boards still need routing. No working prototype, read-rate benchmark, weather rating or production cost has been established.
@@ -22,7 +24,9 @@ The 60 mm cube frees 2.20 inches of depth compared with the stacked cylinder. Th
 
 ### Explore the 3D models
 
-Download the [cube viewer](https://github.com/snooplsm/reported-hardware/releases/download/v0.1.0/R20-cube.html) or the [cylinder viewer](https://github.com/snooplsm/reported-hardware/releases/download/v0.1.0/R20-cylinders.html). Open the downloaded HTML in a WebGL browser. Both viewers work offline. Drag to rotate, use the slider to separate parts, or hide the shell to inspect the boards. The [release](https://github.com/snooplsm/reported-hardware/releases/tag/v0.1.0) includes complete packages for each study.
+Use the [interactive viewer](https://snooplsm.github.io/reported-hardware/) in a browser on a phone or computer. Select **Open case** to see the electronics, or **Cylinders** to compare layouts.
+
+For offline use, download the [cube viewer](https://github.com/snooplsm/reported-hardware/releases/download/v0.1.0/R20-cube.html) or the [cylinder viewer](https://github.com/snooplsm/reported-hardware/releases/download/v0.1.0/R20-cylinders.html). Open the downloaded HTML in a WebGL browser. Both viewers work offline. Drag to rotate, use the slider to separate parts, or hide the shell to inspect the boards. The [release](https://github.com/snooplsm/reported-hardware/releases/tag/v0.1.0) includes complete packages for each study.
 
 ## Engineering and sourcing
 
