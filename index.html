@@ -32,6 +32,11 @@
       nav a:last-child { padding-inline: 4px }
       svg { width: 17px; height: 17px }
     }
+    @media (max-width: 455px) {
+      nav { gap: 2px; padding-inline: 8px }
+      nav a { padding-inline: 7px; white-space: nowrap }
+      nav a svg { display: none }
+    }
   </style>
 </head>
 <body>
@@ -44,6 +49,10 @@
       <a id="cylinders" href="?model=cylinders">
         <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3.5"/><path d="M4.5 6v12c0 4.7 15 4.7 15 0V6"/></svg>
         Cylinders
+      </a>
+      <a id="pcb" href="pcb/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
+        PCBs
       </a>
       <a href="https://github.com/snooplsm/reported-hardware" target="_blank" rel="noopener">
         Design files
@@ -69,6 +78,12 @@
     if (hashes.includes(location.hash)) view.hash = location.hash;
     document.getElementById(cylinder ? "cylinders" : "cube").setAttribute("aria-current", "page");
     const frame = document.getElementById("viewer");
+    function boardLink() {
+      if (!cylinder) return;
+      const active = new URL(frame.contentWindow.location.href);
+      const layout = active.searchParams.get("rev") === "F" ? "original" : "stacked";
+      document.getElementById("pcb").href = "pcb/?layout=" + layout;
+    }
     const notice = document.getElementById("notice");
     notice.textContent = "Loading the R20 model…";
     const direct = document.createElement("a");
@@ -84,6 +99,7 @@
         return;
       }
       notice.hidden = true;
+      boardLink();
       if (!doc.querySelector("#parts input")) {
         // Leave the cylinder diagrams accessible even when WebGL is disabled.
         const panel = doc.getElementById(cylinder ? "compare" : "power");

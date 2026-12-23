@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102e3c">
+<title>R20 · PCB diagrams</title>
+<style>
+* { box-sizing:border-box }
+html { color-scheme:light; background:#f1f5f6; color:#153342; font:16px/1.5 system-ui,sans-serif }
+body { margin:0 }
+a { color:#006659; text-underline-offset:3px }
+a:focus-visible, button:focus-visible { outline:3px solid #ed9a36; outline-offset:3px }
+header { background:#102e3c; padding:env(safe-area-inset-top) 0 0 }
+nav,main { max-width:1310px; margin:auto; padding:0 clamp(12px,3.5vw,44px) }
+nav { display:flex; align-items:center; gap:5px; padding-block:7px }
+nav a { color:#f1ffff; text-decoration:none; font-size:14px; font-weight:600; padding:9px 12px; border-radius:7px }
+nav a[aria-current] { background:#b4f2e1; color:#083e39 }
+nav a:last-child { margin-left:auto; font-weight:450 }
+nav a:hover { box-shadow: inset 0 0 0 1px #6bb5ad }
+main { padding-bottom:42px }
+.title,.heading,.links,.options { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.title,.heading { justify-content:space-between }
+.title { padding-block:24px 14px }
+h1,h2,p,figure { margin:0 }
+h1 { font-size:clamp(23px,3vw,34px); letter-spacing:-.04em; line-height:1.2 }
+h2 { font-size:clamp(19px,2.4vw,25px); letter-spacing:-.03em }
+.title a,.links a { font-size:14px; font-weight:600 }
+.options { gap:5px; margin:4px 0 10px }
+.options a { border:1px solid #b4c9cd; background:white; color:#143c48; border-radius:8px; font-size:14px; font-weight:600; padding:10px 16px; text-decoration:none }
+.options a[aria-current] { background:#0d7168; border-color:#0d7168; color:white }
+.options a:hover { border-color:#00665b }
+p { color:#426170; max-width:94ch; font-size:15px }
+.shortcuts { display:flex; gap:16px; font-size:14px; margin:12px 0 18px }
+section { margin-top:20px; padding-top:15px; border-top:1px solid #cddbdd }
+.heading { margin-bottom:12px; gap:6px }
+h2 span { color:#00736a; padding-right:8px; font-size:.8em; letter-spacing:.02em }
+.status { font-size:13px; font-weight:640; background:#ffefcd; color:#744409; padding:4px 9px; border-radius:6px }
+#ir .status { background:#d1eee6; color:#095846 }
+.faces { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:14px }
+.faces a { display:block; border:1px solid #c3d7db; background:white; overflow:hidden; border-radius:14px; cursor:zoom-in }
+.faces a:hover { border-color:#188273 }
+img { display:block; width:100%; height:auto }
+section p { margin:12px 0 6px }
+.keys { display:flex; gap:6px 16px; align-items:center; flex-wrap:wrap; margin:12px 0; font-size:14px; font-weight:560 }
+.keys span { display:flex; gap:7px; align-items:center }
+.keys i { width:15px; height:15px; background:var(--c); border:1px solid #102f4140; border-radius:4px }
+.keys i.rf { border:4px solid #f7c268; border-radius:50%; background:#0e3042 }
+.links { gap:10px 22px; margin-top:10px }
+@media(max-width:680px){
+ .faces{grid-template-columns:1fr; gap:9px}
+ nav { padding:5px 8px; gap:3px }
+ nav a { padding:9px 7px; font-size:13px }
+ .title { padding:18px 0 10px; gap:8px }
+ .options a { padding:10px 5px; flex:auto; font-size:13px; text-align:center }
+ .title a,.links a,.keys,.shortcuts,p { font-size:13px }
+ .status { font-size:12px; padding:4px 6px }
+ .links { gap:9px 18px }
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="Hardware viewer">
+<a href="../">Cube</a><a href="../?model=cylinders">Cylinders</a><a href="./" aria-current="page">PCBs</a>
+<a href="https://github.com/snooplsm/reported-hardware">Design files ↗</a>
+</nav></header>
+<main>
+<div class="title"><h1>R20 · PCB diagrams</h1><a href="R20-boards.png">Cube overview ↗</a></div>
+<div class="options" aria-label="Board layout">
+<a href="./" id="cube" aria-current="page">Both cubes</a>
+<a href="?layout=stacked" id="stacked">Stacked cylinder</a>
+<a href="?layout=original" id="original">Original Rev F</a>
+</div>
+<p>Tap a drawing to open it at full size. The main and camera boards show proposed placement. Only the infrared ring shows copper routing.</p>
+<div class="shortcuts"><a href="#main">Main board</a><a href="#camera">Camera</a><a href="#ir">IR ring</a></div>
+<section id="main">
+<div class="heading"><h2><span>01</span>Main board</h2><div class="status">Placement only</div></div>
+<div class="faces">
+<a id="mainFront" href="cube-front.svg"><img src="cube-front.svg" width="760" height="648" alt="Main board front with the LTE and GPS modem, camera connection and power zones"></a>
+<a id="mainBack" href="cube-back.svg"><img src="cube-back.svg" width="760" height="648" alt="Main board rear with the RV1106G3, flash storage, Wi-Fi, SIM and supply"></a>
+</div>
+<div class="keys">
+<span><i style="--c:#286365"></i>Support circuits</span>
+<span><i style="--c:#225373"></i>Power</span>
+<span><i class="rf"></i>RF socket</span>
+<span><i style="--c:#fd9d70"></i>Capacitor</span>
+</div>
+<p id="carrierNote">The 58 mm and 60 mm cubes share a 50 × 38 mm board. The modem faces the camera. The processor faces the rear cover. The LTE and GPS antennas attach to the housing.</p>
+<div class="links"><a href="../#inside" id="model">Open in 3D ↗</a><a id="step" href="../cube-study/cad/R20-60-boards.step" download>Board assembly · STEP</a></div>
+</section>
+<section id="camera">
+<div class="heading"><h2><span>02</span>Camera board</h2><div class="status">Placement only</div></div>
+<div class="faces">
+<a href="camera-front.svg"><img src="camera-front.svg" width="760" height="648" alt="OV9284 sensor at the optical center and five IR connections above the lens seat"></a>
+<a id="cameraBack" href="camera-back.svg"><img src="camera-back.svg" width="760" height="648" alt="Rear placement of the current driver, timing circuit and power supply"></a>
+</div>
+<p>The lens seat is shown as a dashed circle to expose the OV9284. The five colored contacts connect to the ring. Viewing the two mating faces reverses their left-to-right order.</p>
+<p>On the back, U19 regulates LED current, U20 translates logic levels, U21 limits pulse time, U22 provides the interlock and Q19 switches power. The LDO supplies the camera.</p>
+<div class="links"><a href="https://github.com/snooplsm/reported-hardware/blob/main/rev-f/ir.md">IR driver notes ↗</a><a href="../rev-f/disc-zones.csv" download>Component areas · CSV</a></div>
+</section>
+<section id="ir">
+<div class="heading"><h2><span>03</span>Infrared ring</h2><div class="status">Routed study</div></div>
+<div class="faces">
+<a href="ir-front.svg"><img src="ir-front.svg" width="760" height="648" alt="Front copper of the eight LED ring with emitters D1 to D8 in four pairs"></a>
+<a href="ir-back.svg"><img src="ir-back.svg" width="760" height="648" alt="Rear copper, shared 5 volt feed and four separate current returns"></a>
+</div>
+<div class="keys">
+<span><i style="--c:#80dcff"></i>W1 · K1</span><span><i style="--c:#89e9ac"></i>W2 · K4</span><span><i style="--c:#ffbb56"></i>W3 · +5 V</span><span><i style="--c:#f592ac"></i>W4 · K3</span><span><i style="--c:#c4aeff"></i>W5 · K2</span>
+</div>
+<p>The front has eight 850 nm emitters in four pairs around the lens. The back carries the supply and four current returns. Native KiCad design-rule checks and optical safety testing remain open.</p>
+<div class="links"><a href="../rev-f/R20-F-ring.kicad_pcb" download>KiCad board</a><a href="../rev-f/ring.png">Both layers · PNG</a><a href="../rev-f/ring-pins.csv" download>Pin list · CSV</a><a href="../rev-f/ring-recheck.txt">Layout checks ↗</a></div>
+</section>
+</main>
+<script>
+const layout=new URLSearchParams(location.search).get('layout');
+if(layout==='stacked'||layout==='original'){
+  const stacked=layout==='stacked';
+  const el=id=>document.getElementById(id);
+  el('cube').removeAttribute('aria-current');
+  el(layout).setAttribute('aria-current','page');
+  function diagram(id,path,alt){
+    const link=el(id), img=link.querySelector('img');
+    link.href=img.src=path+'.svg';
+    img.alt=alt;
+  }
+  diagram('mainFront',layout+'-front','Processor side with flash storage, soldered SIM and Wi-Fi antenna');
+  diagram('mainBack',layout+'-back','Underside with LTE and GPS modem, power circuits and RF sockets');
+  diagram('cameraBack','camera-cylinder','Sensor disc with space for a perpendicular soldered carrier edge');
+  el('model').href='../?model=cylinders&rev='+(stacked?'stack':'F')+'#inside';
+  el('step').href='../rev-f'+(stacked?'-stack':'')+'/cad/board-stack.step';
+  el('carrierNote').textContent=stacked?
+    'The 73.3 × 28 mm carrier uses insulated supports to hold the capacitor above the storage chip. The orange outline shows their overlap.':
+    'The original 90.3 × 28 mm carrier places the capacitor on the underside near the power input.';
+}
+</script>
+</body>
+</html>
