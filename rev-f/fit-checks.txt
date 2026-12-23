@@ -1,0 +1,16 @@
+Local IR driver and timing reservations 151.40 mm2. No final land spacing or track proof on camera disc.
+Sealed body including collar / 37.5 x 37.5 x 134 mm / 1.476 x 1.476 x 5.276 in
+With boot / 37.5 x 37.5 x 141 mm / 1.476 x 1.476 x 5.551 in
+Cutaway cable example / 37.5 x 37.5 x 168 mm / 1.476 x 1.476 x 6.614 in
+IR ring / 8 square 4.5 mm allowances. Minimum gap between allowances 4.032 mm. Minimum radial edge margin 1.734 mm.
+103 nominal solids. 5253 pairs tested by bounding boxes then Boolean intersection. No common volume above 0.00001 mm3.
+Machined aluminum at 2.70 g/cm3 / shell 21.2 g and PC rear tube with lid at 1.2 g/cm3 25.5 g. Electronics, heat saddle and other parts excluded.
+CAD envelopes only. Internal wire terminations and bends, support details, tolerances, tapped thread form, attachment, adhesive paths, creepage and optical performance unverified. No vehicle or lab test.
+R20-F-assembly.step / 103 solid(s) passed STEP read-back and volume checks.
+board-stack.step / 63 solid(s) passed STEP read-back and volume checks.
+ring-blank.step / 1 solid(s) passed STEP read-back and volume checks.
+disc-blank.step / 1 solid(s) passed STEP read-back and volume checks.
+main-blank.step / 1 solid(s) passed STEP read-back and volume checks.
+rear-cap.step / 1 solid(s) passed STEP read-back and volume checks.
+rf-tube.step / 1 solid(s) passed STEP read-back and volume checks.
+nose.step / 1 solid(s) passed STEP read-back and volume checks.

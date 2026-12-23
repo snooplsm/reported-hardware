@@ -1,0 +1,12 @@
+Outside 60 x 60 x 60 mm, 2.362 in per side, depth through boot 70 mm / 2.756 in
+2 mm walls. LTE flat projection 50.205 mm per dimension. Margin 2.898 mm to flat edges before retention.
+Rear bond starts at z=57.75. Minimum axial LTE setback to that plane 2.648 mm.
+Wi-Fi edge gap to plastic 3.40 mm. Capacitor to lid 6.10 mm. Main board side gap 3.00 mm.
+Transverse 50 x 38 x 1.2 mm carrier. Disc and ring retained. Interposer and power termination are space reservations.
+Ground clearance, connector and coax, seal joints, tolerances, PCB routing, supports, heat rejection and IR require verification. No physical or electrical qualification.
+Body bounds and internal board bounding boxes passed. Straight cable cutaway excluded from body length.
+114 model solids. 6441 nominal pairs checked. No common volume above 0.00001 mm3.
+60 mm assembly STEP read-back and volume checks passed
+60 mm boards STEP read-back and volume checks passed
+60 mm case STEP read-back and volume checks passed
+60 mm lid STEP read-back and volume checks passed

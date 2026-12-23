@@ -1,0 +1,18 @@
+R20 Rev F  |  design arithmetic only  |  no measurements
+18 AWG Cu, 25 mOhm/m max each at 20 C, conductor 85 C, 50 mOhm contacts loop.
+One-way length includes 0.2 m pigtail. Min source after fuse 10.5 V.
+length_m  load_A  loop_ohm  drop_V  at_device_V  loop_loss_W
+     0.2    1.50   0.06255   0.094       10.406        0.141
+     0.2    2.00   0.06255   0.125       10.375        0.250
+     2.0    1.50   0.17555   0.263       10.237        0.395
+     2.0    2.00   0.17555   0.351       10.149        0.702
+     4.0    1.50   0.30109   0.452       10.048        0.677
+     4.0    2.00   0.30109   0.602        9.898        1.204
+
+Capacitance is effective at the stated voltages and temperature.
+Assume 80% conversion, isolated reservoir 9 to 7 V, no ESR or warning delay.
+load_W  hold_ms_at_470uF  C_mF_10ms  C_mF_100ms  C_mF_2000ms
+     3             2.005      2.344     23.438    468.750
+     5             1.203      3.906     39.062    781.250
+    10             0.602      7.812     78.125   1562.500
+    15             0.401     11.719    117.188   2343.750

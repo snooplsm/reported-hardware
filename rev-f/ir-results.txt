@@ -1,0 +1,13 @@
+R20 Mini E | calculations only | assumed 20 ft on-axis, no optical losses
+Rev D 30.64 mA vs E 60.00 mA per string. Ratio 1.958
+U11 min / typ / max trip (mA) 342.8 / 387.5 / 438.8
+Low rail, high Vf model: sink voltage 0.766 V, reserve 0.366 V
+U21 nominal inhibit 6.370 ms, ceiling 77.0 us
+At 120 frames/s with assumed 4 us lost in exposure and full electrical pulse
+exposure_us  ideal_gain  overlap_gain  duty_pct  LED_path_avg_mW  center_dose_uJ_m2
+         25       1.958         1.645     0.300            3.600              0.548
+         38       1.958         1.752     0.456            5.472              0.887
+         50       1.958         1.802     0.600            7.200              1.200
+Nominal intensity linearized from SFH 4258B at 100 mA. No read-rate prediction.
+Added active devices only, USD per reader at one: 3.4300
+Added active devices only, USD per reader at 100: 1.8348

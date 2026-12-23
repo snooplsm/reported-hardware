@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1040" viewBox="0 0 1340 1040">
+<defs>
+ <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3f616e"/><stop offset=".5" stop-color="#243c4c"/><stop offset="1" stop-color="#152935"/></linearGradient>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#4f7282"/><path stroke="#8faab3" stroke-width="2" d="M0 0V7"/></pattern>
+</defs>
+<rect width="1340" height="1040" fill="#eff4f5"/><g font-family="Segoe UI,Arial,sans-serif" fill="#123444">
+<path d="M0 0H1340V129H0Z" fill="#102f3c"/>
+<text x="50" y="45" font-size="18" fill="#88e6d3" font-weight="600" letter-spacing="3">REPORTED   /   R20   +   STACKED STUDY</text>
+<text x="47" y="97" font-size="41" font-weight="650" fill="white">One reader, two power wires</text>
+<text x="1282" y="80" text-anchor="end" font-size="21" fill="#e5f4f4">Ø 1.48″   ×   4.96″ to boot</text>
+<rect x="34" y="156" width="1272" height="473" rx="17" fill="white"/>
+<g font-size="24" font-weight="650">
+<text x="73" y="212">Camera + IR</text><text x="402" y="212">AI processor</text>
+<text x="727" y="212" fill="#096793">GPS · face up</text><text x="1045" y="212" fill="#755400">Wi-Fi + BLE</text>
+</g>
+<g transform="translate(105 390) scale(8.0)">
+ <path d="M0 -18.75H50.5V18.75H0Z" fill="#d3dfe2"/>
+ <path d="M50.5 -18.75H116V18.75H50.5Z" fill="#e4f4f3"/>
+ <path d="M0 -16V-18.75H50.5V-17.5H1V17.5H50.5V18.75H0Z" fill="url(#hatch)"/>
+ <path d="M50.5 -18.75H116V18.75H50.5V16.75H113V-16.75H50.5Z" fill="#326877"/>
+ <path d="M.25 -17H2.25V17H.25Z" fill="#71b4c9"/>
+ <path d="M2.25 -8H28.5V8H2.25Z" fill="url(#metal)"/>
+ <ellipse cx="5.25" cy="0" rx="1.7" ry="6.25" fill="#558aaa"/>
+ <path d="M6.8 -17H7.65V-8.2H6.8ZM6.8 17H7.65V8.2H6.8Z" fill="#0b766b"/>
+ <g fill="#df9467"><circle cx="5" cy="-12.95" r="1.8"/><circle cx="5" cy="12.95" r="1.8"/></g>
+ <path d="M28.5 -17H29.7V17H28.5ZM29.7 .35H103V1.55H29.7Z" fill="#057062"/>
+ <path d="M34 0V-1.2H47V0ZM48 0V-1.2H61V0Z" fill="#182f39"/>
+ <path d="M34.5 -1.8V-17.5H46.5V-1.8Z" fill="url(#hatch)"/>
+ <path d="M35 1.55H52V6H35ZM79.25 1.55H89.25V4.65H79.25ZM89.75 1.55H95.75V4.35H89.75Z" fill="#476776"/>
+ <path d="M55 1.55H78.6V4.25H55Z" fill="#7b919e"/>
+ <path d="M63 0V-1.5H68V0Z" fill="#edbf6e"/>
+ <path d="M68.7 0V-1.35H79.25V0ZM79.75 0V-2.85H90.5V0Z" fill="#358983"/>
+ <path d="M72 -16.75H85V-14.55H72Z" fill="#168dc2"/>
+ <path d="M53 16.75H110V14.55H53Z" fill="#ea8834"/>
+ <path d="M91 .35V-2.1H103V.35Z" fill="#859ca3"/><path d="M103 .35V-1.1H107.6V.35Z" fill="#e6b42b"/>
+ <g fill="#e1a960"><rect x="49.75" y="-6" width="2" height="3.4"/><rect x="58.75" y="-6" width="2" height="3.4"/></g>
+ <rect x="48.25" y="-13.75" width="14" height="10" rx=".55" fill="#e76638"/>
+ <path d="M62.25 -8.75H64Q66 -8.75 66 -6.75V0" stroke="#b27345" stroke-width=".62" fill="none"/>
+ <path d="M100 2C105 2 105 9 110 9H115" stroke="#b8362c" stroke-width="1.9" fill="none"/>
+ <path d="M113 4H119V14H113Z" fill="#396676"/><rect x="119" y="4" width="7" height="10" rx=".8" fill="#152e3c"/>
+ <path d="M117 9H134" fill="none" stroke="#223d4b" stroke-width="5.5"/>
+ <path d="M134 8C140 8 140 5 146 5" stroke="#c83a36" stroke-width="1.98" fill="none"/>
+ <path d="M134 10C140 10 140 13 146 13" stroke="#20292c" stroke-width="1.98" fill="none"/>
+</g>
+<g stroke="#698793" fill="none" stroke-width="2.2"><path d="M142 224V250L147 293M470 225V252L429 386M773 225V238L733 277M1104 224V252L1022 326H947V386"/></g>
+<g fill="#102f3c"><circle cx="147" cy="293" r="3.5"/><circle cx="429" cy="386" r="3.5"/><circle cx="733" cy="277" r="3.5"/><circle cx="947" cy="386" r="3.5"/></g>
+<g fill="none" stroke="#698793" stroke-width="2"><path d="M211 564V545L270 524M641 564V531L702 506M1078 562V524L1029 493"/></g>
+<g font-size="22" font-weight="600"><text x="80" y="594">Aluminum nose</text><text x="525" y="594" fill="#985018">LTE · lower wall</text><text x="964" y="594">Potted rear exit</text></g>
+<rect x="34" y="652" width="635" height="348" rx="17" fill="white"/>
+<rect x="690" y="652" width="616" height="348" rx="17" fill="white"/>
+<text x="70" y="711" font-size="27" font-weight="650">Power cable cross-section</text>
+<g transform="translate(190 849)">
+ <circle r="102" fill="#253d4c"/><circle r="82" fill="#bdcbcc"/>
+ <circle cx="-41.5" r="36.7" fill="#dc4946"/><circle cx="41.5" r="36.7" fill="#151e24"/>
+ <g fill="#efad70" stroke="#b66e43" stroke-width="2"><circle cx="-41.5" r="18.9"/><circle cx="41.5" r="18.9"/></g>
+</g>
+<g font-size="22" font-weight="650">
+ <text x="323" y="777" fill="#b42d31">1   Red · fused +12 V</text>
+ <text x="323" y="822">2   Black · return</text>
+</g>
+<g font-size="20" fill="#426170">
+ <text x="323" y="871">Two 18 AWG conductors</text><text x="323" y="907">Ø 5.5 mm outer jacket</text>
+ <text x="323" y="943">7.87″ lead to 2-pin plug</text>
+</g>
+<text x="727" y="711" font-size="27" font-weight="650">Internal antennas</text>
+<g font-size="21" fill="#314e5e"><circle cx="743" cy="767" r="8" fill="#168dc2"/><text x="767" y="774">GPS flex faces the sky through plastic.</text>
+<circle cx="743" cy="823" r="8" fill="#ea8834"/><text x="767" y="830">LTE flex sits beneath the main board.</text>
+<circle cx="743" cy="879" r="8" fill="#e6b42b"/><text x="767" y="886">Wi-Fi and BLE share the rear PCB antenna.</text>
+<text x="727" y="949" font-size="19" fill="#436774">Concept drawing · internal RF leads omitted</text></g>
+</g></svg>

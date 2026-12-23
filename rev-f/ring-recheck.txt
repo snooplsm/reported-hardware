@@ -1,0 +1,16 @@
+R20-F serialized ring geometry | mm
+Board SHA256 b45a039460b7335a021634e39f4f36e37ce6057b521881d1e918a5d6926f9fec
+37 pads | 238 tracks | 476 track ends (10 in drills) | 8 plated vias
+Physical groups per net after drilling: IR_5V=1, MID1=1, MID2=1, MID3=1, MID4=1, K1=1, K2=1, K3=1, K4=1
+Expected pin 1 cathode (dot), 2/3/4 anode. Four IR_5V > odd D > MID > even D > K paths.
+Expected rear W1 to W5: K1, K4, IR_5V, K3, K2.
+Minimum unlike-net gap F 0.2500, B 0.4916. Inner/outer edge 0.5053/0.5060.
+Min annular ring 0.1500, drill to aperture 1.1306.
+32 front openings, 32 paste polygons, 5 rear openings.
+Min mask web F 0.7000, B 0.4916. Dot to opening 0.5100.
+Min copper around opening 0.0900, paste inset 0.0500, max mask/paste center error 0.000000.
+Max aperture corner overhang 0.0000000 (coordinate tolerance 0.000002).
+Confirm mask registration allowance and exact land geometry with manufacturer.
+Screen only. Nominal geometry, round features approximated with 384 sides. Assumes plated vias.
+Confirm package polarity, via tenting, stencil, tolerances and limits with supplier. Native KiCad DRC pending.
+0 geometry or connectivity failures

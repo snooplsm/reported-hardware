@@ -1,0 +1,6 @@
+9 connected nets. Four two-LED series strings with a common high side and independent cathode returns.
+32 copper regions. Smallest area 17.065 mm2.
+Minimum nominal edge gap 0.505 mm. Minimum unrelated copper gap 0.250 mm.
+8 plated vias, 0.30 mm drill and 0.60 mm pad. 32 mask and 32 stencil openings on front.
+Kiutils re-read 13 footprints, 37 terminals, 246 tracks and vias combined.
+Connectivity and spacing checks used the generator geometry. Native KiCad DRC, mask/stencil, manufacturer review, temperature and light tests remain open.

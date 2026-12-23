@@ -1,0 +1,5 @@
+pass_id,gate_id,config_id,geometry_id,stratum,relative_mph,truth,candidate,candidate_ft,frame_id,frame_ft,plate_px,blur_px
+P01,G01,LAB-A,AXIAL,day_dry,70,TEST-01,TEST01,19.75,F01,19.75,195,1.2
+P02,G02,LAB-A,AXIAL,day_wet,68,TEST-02,,,F02,19.0,180,1.5
+P03,G03,LAB-A,AXIAL,ir_dry,71,TEST-03,,,F03,20,183,
+P04,G04,LAB-A,AXIAL,ir_wet,72,TEST-04,,,,,,

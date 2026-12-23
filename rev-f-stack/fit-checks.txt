@@ -1,0 +1,29 @@
+Local IR driver and timing reservations 151.40 mm2. No final land spacing or track proof on camera disc.
+Sealed body including collar / 37.5 x 37.5 x 119 mm / 1.476 x 1.476 x 4.685 in
+With boot / 37.5 x 37.5 x 126 mm / 1.476 x 1.476 x 4.961 in
+Cutaway cable example / 37.5 x 37.5 x 153 mm / 1.476 x 1.476 x 6.024 in
+power 3.7 mm height / 374.00 mm2 vs 374 mm2 previous
+power 3.1 mm height / 240.00 mm2 vs 240 mm2 previous
+power 2.8 mm height / 120.00 mm2 vs 120 mm2 previous
+logic 2.2 mm height / 260.00 mm2 vs 260 mm2 previous
+logic 1.7 mm height / 261.64 mm2 vs 260 mm2 previous
+logic 3.2 mm height / 381.03 mm2 vs 380 mm2 previous
+Power to x=7 mm centreline bend R5.356 mm. Vendor minimum and solder fillet pending.
+Power to x=10.5 mm centreline bend R5.320 mm. Vendor minimum and solder fillet pending.
+Cap can to eMMC 2.60 mm. Bridge underside to eMMC 1.60 mm. Cradle bond 0.10 mm nominal.
+Cap can to thermal saddle axial gap 1.75 mm. Antenna ledge aft to sleeve end 1.75 mm.
+Guide slot 1.50 mm for 1.20 mm nominal board. Actual fit allowance pending.
+Carrier ends at 103 mm. Wi-Fi radiator Z103 to 107.6 mm, 5.40 mm to lid inside.
+Stack study only. The power solder joints, coax paths, clamp, radio tuning, thermal performance and PCB routing need review.
+IR ring / 8 square 4.5 mm allowances. Minimum gap between allowances 4.032 mm. Minimum radial edge margin 1.734 mm.
+119 nominal solids. 7021 pairs tested by bounding boxes then Boolean intersection. No common volume above 0.00001 mm3.
+Machined aluminum at 2.70 g/cm3 / shell 20.2 g and PC rear tube with lid at 1.2 g/cm3 22.2 g. Electronics, heat saddle and other parts excluded.
+CAD envelopes only. Internal wire terminations and bends, support details, tolerances, tapped thread form, attachment, adhesive paths, creepage and optical performance unverified. No vehicle or lab test.
+R20-F-stack-study.step / 119 solid(s) passed STEP read-back and volume checks.
+board-stack.step / 79 solid(s) passed STEP read-back and volume checks.
+ring-blank.step / 1 solid(s) passed STEP read-back and volume checks.
+disc-blank.step / 1 solid(s) passed STEP read-back and volume checks.
+main-blank.step / 1 solid(s) passed STEP read-back and volume checks.
+rear-cap.step / 1 solid(s) passed STEP read-back and volume checks.
+rf-tube.step / 1 solid(s) passed STEP read-back and volume checks.
+nose.step / 1 solid(s) passed STEP read-back and volume checks.

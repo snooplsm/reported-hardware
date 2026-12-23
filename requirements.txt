@@ -1,0 +1,6 @@
+cadquery-ocp-novtk==8.0.1.1.0
+kiutils==1.4.8
+numpy==2.5.5
+resvg-py==0.5.0
+sexpdata==1.0.2
+shapely==2.2.0
