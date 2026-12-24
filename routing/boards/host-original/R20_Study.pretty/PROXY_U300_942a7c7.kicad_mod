@@ -1,0 +1,77 @@
+(footprint "PROXY_U300_942a7c7"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "U300"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3b0e02fd-eb54-480f-a504-9299c66b0412")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "OVP inrush filter block PROXY"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "97506d5b-109f-4a49-b130-04d508146de9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d6abfe17-c7bb-480c-84bd-48a3c8a50d81")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f54bff02-f018-4005-aa38-bb2f7d253f4c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "GND" smd rect
+		(at -1.9 0.875)
+		(size 0.7 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1abdab26-3f20-4056-96fa-f64c5ea02516")
+	)
+	(pad "IN" smd rect
+		(at -1.9 -0.875)
+		(size 0.7 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "697feefc-a31f-440d-9ff1-0f9d49fde399")
+	)
+	(pad "OUT" smd rect
+		(at 1.9 -0.875)
+		(size 0.7 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "da55294f-5473-4128-af29-c3b81b9eb9d8")
+	)
+	(embedded_fonts no)
+)

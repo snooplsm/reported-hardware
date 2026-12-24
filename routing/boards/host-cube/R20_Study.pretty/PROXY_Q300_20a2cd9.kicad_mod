@@ -1,0 +1,77 @@
+(footprint "PROXY_Q300_20a2cd9"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "Q300"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "de8ad5c0-8c13-4aeb-b392-b04467dafea3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Reverse N-FET PROXY"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9643be5e-215d-402d-b2e2-cb1ade6a62a2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1e98f32e-71a2-481f-944d-d639c81a37e0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4e35bd89-70fe-4d56-a460-c7b4f7401a0d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "D" smd rect
+		(at 1.65 -0.75)
+		(size 0.7 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1f9d25f7-101f-4699-a260-fb413bb5564d")
+	)
+	(pad "G" smd rect
+		(at -1.65 0.75)
+		(size 0.7 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1203188d-55ab-47e8-9e26-6b9cb6795fd0")
+	)
+	(pad "S" smd rect
+		(at -1.65 -0.75)
+		(size 0.7 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "a2dcfd9c-46fa-460c-bd2c-78dc6e8768a9")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,62 @@
+(footprint "Probe_0.65_bce4eb0"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "TP201"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "753820b3-2be4-40ef-9429-7854793091ca")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Test"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a5693de8-1b6b-4616-a54e-e053d5449ef8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5f067ef3-0f44-4f5d-9448-45b665617873")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eade9ba5-3c14-4b0f-8a20-4914115d4a57")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 0.65 0.65)
+		(layers "F.Cu" "F.Mask")
+		(uuid "feef43b1-dd81-4567-89ed-d2fb975fda32")
+	)
+	(embedded_fonts no)
+)

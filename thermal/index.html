@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102e3c">
+<title>R20 · Heat estimate</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f1f5f6;color:#133341}
+header{background:#102e3c}nav,main{padding:0 18px;max-width:940px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding-block:13px;gap:10px}
+nav strong,nav a{color:#fff}nav a{text-decoration:none}
+a{color:#00665a;font-weight:600;font-size:14px;text-underline-offset:3px}
+h1{letter-spacing:-.04em;font-size:clamp(25px,4vw,36px);margin:18px 0 4px}
+h2{font-size:18px;margin:0 0 9px}p{margin:0 0 12px;font-size:15px;color:#3d5a69}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:18px 0}
+form,section{padding:20px;background:#fff;border-radius:14px;border:1px solid #cedcde}
+label,.pair{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:14px}
+input[type=range]{display:block;width:100%;margin:9px 0 18px;accent-color:#007068}
+output{font-variant-numeric:tabular-nums;color:#00675b}
+select,button{border:1px solid #b6c9cd;border-radius:7px;font:600 14px system-ui;background:white;color:#143748;padding:8px}
+select{width:100%;margin:5px 0 18px}button{cursor:pointer}
+#results{background:#102e3c;color:white}#results p{color:#c4dbe0}
+#results b{display:block;line-height:1.25;font-size:clamp(30px,4vw,41px);letter-spacing:-.045em;margin:4px 0 16px;color:#b8f0de}
+#results small{font-size:17px;color:#dce9ec}
+.bar{height:11px;background:#42606d;border-radius:8px;margin:7px 0 13px;overflow:hidden}.bar i{display:block;background:#7bdabf;height:100%;border-radius:8px}
+.pair{margin-top:8px;font-weight:450}.pair strong{font-variant-numeric:tabular-nums}
+#results .note{padding:10px;border-radius:8px;background:#fff0d5;color:#613a0a;font-size:14px;margin:15px 0 0}
+article{padding-bottom:24px}article p{max-width:95ch}
+@media(max-width:690px){.grid{grid-template-columns:1fr;gap:12px}main{padding:0 13px}.grid{margin:10px 0}form,section{padding:14px}input[type=range]{margin:6px 0 11px}h1{margin-top:12px}select{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><nav><strong>R20</strong><a href="../">3D case</a><a href="../routing/">Copper layers</a><a href="../pcb/">Placement</a></nav></header>
+<main>
+<h1>How hot could the cube get?</h1>
+<p>Explore steady-state shell temperature at a given power draw. The starting values are examples. No prototype has been measured.</p>
+<div class="grid">
+<form id="controls">
+<label for="side">Enclosure</label><select id="side"><option value="60">60 mm cube</option><option value="58">58 mm cube</option></select>
+<label for="air">Local air <output id="ot"></output></label><input type="range" min="-20" max="75" value="40" id="air">
+<label for="method">Heat input</label><select id="method"><option value="cable">From cable current</option><option value="parts">From component estimates</option></select>
+<div id="cable"><label for="volts">Input voltage <output id="ov"></output></label><input type="range" min="10.5" max="16" value="12" step="0.1" id="volts">
+<label for="amps">Average current <output id="oi"></output></label><input type="range" min="0" max="1.5" value="0.4" step="0.01" id="amps">
+</div>
+<div id="parts" hidden>
+<label for="cpu">Processor and memory <output id="ocpu"></output></label><input type="range" min=".5" max="6" value="2" step=".1" id="cpu">
+<label for="other">GNSS, IR and other loads <output id="omisc"></output></label><input type="range" min="0" max="3" value=".3" step=".05" id="other">
+<label for="wifi">Wi-Fi average <output id="owifi"></output></label><input type="range" min="0" max="1.3" step=".01" id="wifi" value=".26">
+<label for="lte">LTE transfer duty <output id="olte"></output></label><input type="range" min="0" max="100" step="5" value="20" id="lte">
+<label for="eff">Overall conversion efficiency <output id="oeff"></output></label><input type="range" min="65" max="98" value="85" id="eff">
+<p id="breakdown"></p>
+</div>
+<label for="h">Heat transfer <output id="oh"></output></label><input type="range" id="h" min="5" max="60" step="1" value="10">
+<label for="area">Effective surface <output id="oa"></output></label><input type="range" min="20" max="100" step="5" id="area" value="100">
+<button type="reset">Reset example</button>
+</form>
+<section id="results" aria-live="polite">
+<h2>Estimated average shell</h2>
+<b id="shell"></b>
+<p id="detail"></p>
+<div class="pair"><span>Heat load</span><strong id="power"></strong></div>
+<div class="pair"><span>Surface to air</span><strong id="theta"></strong></div>
+<div class="pair"><span>Rise above ambient</span><strong id="rise"></strong></div>
+<hr style="margin:17px 0;border:0;border-top:1px solid #486474">
+<h2>Same load, different cooling</h2>
+<div id="bars"></div>
+<p class="note">The IR switch senses the camera board at about 50°C. The trial lens is rated to 60°C. Each part may differ from the shell temperature.</p>
+</section>
+</div>
+<article>
+<h2>How the estimate works</h2>
+<p>Power ≈ voltage × average current for a steady supply. Temperature rise ≈ power ÷ (heat transfer coefficient × effective area). The full area is six times the side length squared. A smaller effective area explores blocked faces and imperfect heat spreading.</p>
+<p>The starting 10 W/m²·K comes from <a href="https://www.ti.com/document-viewer/lit/html/SSZTCT5/GUID-36CE88B1-C26A-4BBD-BBE7-68A67A44BD71">TI’s natural-airflow example</a>. It is a comparison point for a circuit board. The installed housing needs its own measured value. The calculation assumes uniform temperature and treats all input power as heat. It excludes hot engine surfaces, sunlight, bracket conduction and internal hot spots. Extreme values indicate the model has exceeded its useful range.</p>
+<h2>What goes into the parts estimate?</h2>
+<p>The <a href="https://www.ovt.com/wp-content/uploads/2024/06/OV9284-PB-v1.3-WEB.pdf#page=2">OV9284 brief</a> lists 0.156 W active. The <a href="https://mc-technologies.com/wp-content/uploads/2024/01/Quectel_EG915Q-NAEG916Q-GL_Hardware_Design_V1.1.pdf#page=67">EG915Q-NA, table 40</a> gives typical currents of 28.22 mA in USB-connected idle and 629 mA in Band 2 transfer, with GNSS off. At 3.8 V that’s 0.11 W and 2.39 W. The slider averages the two states over time. Actual signal strength, band and transfer duration matter.</p>
+<p>Processor, memory, Wi-Fi, other loads and efficiency are adjustable assumptions. The <a href="https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf#page=27">ESP32-C6-MINI-1, table 6-4</a> gives peak figures including 78 mA receive and 295 mA transmit for HT20 MCS7 at 18 dBm, about 0.26 W and 0.97 W at 3.3 V. Substitute your measured average. Include GNSS and IR separately under other loads. The cable method already includes supply losses.</p>
+<h2>Calibrate with a sealed prototype</h2>
+<p>Measure inlet air beside the grille and log input voltage and current at the device. Average instantaneous watts over full capture and upload cycles, including weak LTE conditions. Record processor temperature, the camera switch, lens seat, ring, modem and both shell faces until stable. Compare parked operation after heat soak with moving airflow. Keep IR disabled during initial testing and use an electrical dummy load for the lighting budget.</p>
+<p>For a fixed mounting and airflow, divide measured shell rise by watts to estimate °C/W. Repeat under different loads and check every component against its own limits. Consult the <a href="https://hupuu.com/camera/lf12-m12-3mp-f2.0-ir">lens specification</a> and <a href="https://www.ti.com/lit/ds/symlink/tmp302.pdf#page=7">temperature switch settings</a>.</p>
+</article>
+</main>
+<script>
+const el=id=>document.getElementById(id), val=id=>+el(id).value, put=(id,s)=>el(id).textContent=s;
+function update(){
+ const t=val('air'),v=val('volts'),i=val('amps'),h=val('h'),a=6*(val('side')/1000)**2*val('area')/100;
+ const duty=val('lte')/100,modem=3.8*(.02822*(1-duty)+.629*duty),useParts=el('method').value==='parts';
+ el('parts').hidden=!useParts;el('cable').hidden=useParts;
+ const p=useParts?(val('cpu')+val('other')+val('wifi')+.156+modem)*100/val('eff'):v*i;
+ put('ocpu',val('cpu').toFixed(1)+' W');put('omisc',val('other').toFixed(2)+' W');put('owifi',val('wifi').toFixed(2)+' W');
+ put('olte',val('lte')+'%');put('oeff',val('eff')+'%');
+ put('breakdown','Includes '+modem.toFixed(2)+' W LTE and 0.156 W sensor power before conversion losses.');
+ const rise=p/(a*h),s=t+rise;
+ put('ot',t+'°C / '+Math.round(32+t*1.8)+'°F');put('oi',i.toFixed(2)+' A');put('ov',v.toFixed(1)+' V');
+ put('oh',h+' W/m²·K');put('oa',val('area')+'%');
+ el('shell').innerHTML=s.toFixed(1)+'°C <small>'+Math.round(s*1.8+32)+'°F</small>';
+ put('detail',s>100?'Extreme result. The linear model is unreliable here.':'Effective area '+(a*10000).toFixed(1)+' cm² · Uniform shell assumption');
+ put('power',p.toFixed(2)+' W');put('theta',(1/(a*h)).toFixed(2)+' °C/W');put('rise',rise.toFixed(1)+'°C');
+ el('bars').innerHTML=[10,20,40].map(k=>{
+  const x=t+p/(a*k);
+  return '<div class="pair"><span>'+k+' W/m²·K</span><strong>'+x.toFixed(1)+'°C</strong></div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,x))+'%"></i></div>'
+ }).join('');
+}
+el('controls').oninput=update;el('controls').onreset=()=>setTimeout(update);update();
+</script>
+</body>
+</html>

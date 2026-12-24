@@ -1,0 +1,70 @@
+(footprint "TVS_e079faf"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "D300"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "dcc5871f-a588-4f82-8899-d5b1eb52fa72")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Bidirectional TVS TBD"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "39007c7d-ed80-42e0-8d36-ee6d3af767f8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5e69e867-23c2-4520-80cc-c525606c2623")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2031a96b-2da4-4b64-87cf-4c9291ca8ce2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at -2.2 0)
+		(size 1.65 3.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1517fcbe-75ba-4a0b-8e29-bd556343acc5")
+	)
+	(pad "2" smd rect
+		(at 2.2 0)
+		(size 1.65 3.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "74663a9c-1306-41bd-ad34-1803567fe548")
+	)
+	(embedded_fonts no)
+)

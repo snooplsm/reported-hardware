@@ -71,7 +71,8 @@ section p { margin:12px 0 6px }
 <a href="?layout=stacked" id="stacked">Stacked cylinder</a>
 <a href="?layout=original" id="original">Original Rev F</a>
 </div>
-<p>Tap a drawing to open it at full size. The main and camera boards show proposed placement. Only the infrared ring shows copper routing.</p>
+<p>These drawings show the original mechanical placement. The newer routing study moves some parts. Tap a drawing for full size.</p>
+<div class="links" style="margin-top:12px"><a id="copper" href="../routing/">Inspect KiCad copper layers ↗</a><a href="../thermal/">Estimate heat ↗</a></div>
 <div class="shortcuts"><a href="#main">Main board</a><a href="#camera">Camera</a><a href="#ir">IR ring</a></div>
 <section id="main">
 <div class="heading"><h2><span>01</span>Main board</h2><div class="status">Placement only</div></div>
@@ -107,13 +108,14 @@ section p { margin:12px 0 6px }
 <div class="keys">
 <span><i style="--c:#80dcff"></i>W1 · K1</span><span><i style="--c:#89e9ac"></i>W2 · K4</span><span><i style="--c:#ffbb56"></i>W3 · +5 V</span><span><i style="--c:#f592ac"></i>W4 · K3</span><span><i style="--c:#c4aeff"></i>W5 · K2</span>
 </div>
-<p>The front has eight 850 nm emitters in four pairs around the lens. The back carries the supply and four current returns. Native KiCad design-rule checks and optical safety testing remain open.</p>
+<p>The front has eight 850 nm emitters in four pairs around the lens. The back carries the supply and four current returns. The native KiCad report flags missing library references. Optical safety testing remains open.</p>
 <div class="links"><a href="../rev-f/R20-F-ring.kicad_pcb" download>KiCad board</a><a href="../rev-f/ring.png">Both layers · PNG</a><a href="../rev-f/ring-pins.csv" download>Pin list · CSV</a><a href="../rev-f/ring-recheck.txt">Layout checks ↗</a></div>
 </section>
 </main>
 <script>
 const layout=new URLSearchParams(location.search).get('layout');
 if(layout==='stacked'||layout==='original'){
+  document.querySelector('#copper').href='../routing/?board=host-'+layout;
   const stacked=layout==='stacked';
   const el=id=>document.getElementById(id);
   el('cube').removeAttribute('aria-current');

@@ -1,0 +1,98 @@
+(footprint "SOT563_b486d43"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "U10"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "ad006c68-f8f9-415f-a105-8827246f071a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TMP302ADRLR"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a339d3c9-af32-4caf-bfa6-92646bf6e088")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1b068955-391e-4437-9f93-77cfc3f3206f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0df22a90-dccc-4b94-ad81-e08f9045d7eb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at -0.74 -0.5)
+		(size 0.67 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "57ffc807-77a7-4ec2-bc16-4fd9e5bfe691")
+	)
+	(pad "2" smd rect
+		(at -0.74 0)
+		(size 0.67 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "336a564f-fc1d-4579-a96c-7c6cc3a4058b")
+	)
+	(pad "3" smd rect
+		(at -0.74 0.5)
+		(size 0.67 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "24d3b2fe-1a5f-4574-8561-bee3fb4d6e92")
+	)
+	(pad "4" smd rect
+		(at 0.74 0.5)
+		(size 0.67 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "269a1c03-8c2f-4ab9-bda6-a90195ab7db0")
+	)
+	(pad "5" smd rect
+		(at 0.74 0)
+		(size 0.67 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "1e5abc21-553c-4fc5-94bf-4ec33c94ab95")
+	)
+	(pad "6" smd rect
+		(at 0.74 -0.5)
+		(size 0.67 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "25de19e1-05bb-40d1-8e62-715ecbd2a23e")
+	)
+	(embedded_fonts no)
+)

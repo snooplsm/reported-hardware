@@ -1,10 +1,10 @@
 # Reported Hardware
 
-**[PCB diagrams](https://snooplsm.github.io/reported-hardware/pcb/)** · **[Open the 3D cube viewer](https://snooplsm.github.io/reported-hardware/)** · **[Explore the cylinders](https://snooplsm.github.io/reported-hardware/?model=cylinders)** · [Compare cylinder lengths](https://snooplsm.github.io/reported-hardware/?model=cylinders#compare)
+**[Copper layer viewer](https://snooplsm.github.io/reported-hardware/routing/)** · **[Heat calculator](https://snooplsm.github.io/reported-hardware/thermal/)** · **[PCB diagrams](https://snooplsm.github.io/reported-hardware/pcb/)** · **[Open the 3D cube viewer](https://snooplsm.github.io/reported-hardware/)** · **[Explore the cylinders](https://snooplsm.github.io/reported-hardware/?model=cylinders)** · [Compare cylinder lengths](https://snooplsm.github.io/reported-hardware/?model=cylinders#compare)
 
 The **R20** is a proposed exterior license plate camera with onboard processing, storage, GPS, Wi-Fi and LTE. One cable carries switched 12 V and return. These design studies explore how to fit the optics, infrared emitters, internal antennas and power circuitry into a grille-mounted enclosure.
 
-**Engineering status** · The models support packaging reviews and budgetary quotes. The main and camera boards still need routing. No working prototype, read-rate benchmark, weather rating or production cost has been established.
+**Engineering status** · The models support packaging reviews and budgetary quotes. Draft copper covers assigned pads. The sensor footprint, several power and control functions and high-speed validation remain open. Do not fabricate these studies. No working prototype, read-rate benchmark, weather rating or production cost has been established.
 
 <p align="center">
   <img src="cube-study/device.png" width="46%" alt="Closed R20 cube with front window and IR ring">
@@ -30,13 +30,13 @@ For offline use, download the [cube viewer](https://github.com/snooplsm/reported
 
 ## Board drawings
 
-[Inspect both faces of the three boards](https://snooplsm.github.io/reported-hardware/pcb/) or [open the cube overview](pcb/R20-boards.png). The main board and camera disc show the component areas from the mechanical models. Only the shared IR ring has routed artwork. Regenerate the diagrams with `python pcb/draw.py` after rebuilding the viewers.
+[Inspect both faces of the three boards](https://snooplsm.github.io/reported-hardware/pcb/) or [open the cube overview](pcb/R20-boards.png). The main board and camera disc show the component areas from the mechanical models. The [routing study](routing/README.md) adds five KiCad boards and [all six boards](https://snooplsm.github.io/reported-hardware/routing/) including the shared IR ring. These placements have changed since the mechanical drawings and still need a fit review. Regenerate the diagrams with `python pcb/draw.py` after rebuilding the viewers.
 
 ## Engineering and sourcing
 
 - [Rev F component list](rev-f/bom.csv), [manufacturing assumptions](rev-f/manufacturing.md) and [supplier quote form](rev-f/supplier-pricing.csv). The cube and stacked layout need separate quotes.
 - [Power and restart behavior](rev-f/power.md), [radio layout](rev-f/radio.md) and [processor selection](rev-f/compute.md). In-flight events may be lost at key-off.
-- [IR circuit](rev-f/ir.md), [KiCad ring board](rev-f/R20-F-ring.kicad_pcb) and [layout checks](rev-f/ring-recheck.txt). Keep the IR commissioning link open pending optical and thermal safety assessment. Native KiCad design-rule checks are pending.
+- [IR circuit](rev-f/ir.md), [KiCad ring board](rev-f/R20-F-ring.kicad_pcb) and [layout checks](rev-f/ring-recheck.txt). Keep the IR commissioning link open pending optical and thermal safety assessment. The [KiCad ring report](routing/boards/ring/drc.json) includes library warnings.
 - [Controlled-target validation protocol](rev-f/validation/README.md). Examples use synthetic measurements. They demonstrate the scorer only.
 
 ## Reproduce the checks

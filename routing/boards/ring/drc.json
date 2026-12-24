@@ -1,0 +1,210 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-23T19:24:40-0500",
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "R20-F-ring.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 112.701169,
+                        "y": 102.52642
+                    },
+                    "uuid": "40ac39d2-7abb-5ef9-a2d5-28067b5b6012"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 110.767531,
+                        "y": 92.805365
+                    },
+                    "uuid": "f196766b-20a8-59c5-a9c0-8329941e2013"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 102.52642,
+                        "y": 87.298831
+                    },
+                    "uuid": "c3cd93a4-084c-5e55-a509-4736145d4d41"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D4",
+                    "pos": {
+                        "x": 92.805365,
+                        "y": 89.232469
+                    },
+                    "uuid": "301246e2-23e2-5a72-a22d-1fa2c8c34358"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D5",
+                    "pos": {
+                        "x": 87.298831,
+                        "y": 97.47358
+                    },
+                    "uuid": "755b636d-438b-5921-ba00-5fce9ca2b8e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D6",
+                    "pos": {
+                        "x": 89.232469,
+                        "y": 107.194635
+                    },
+                    "uuid": "83a2ba33-ca58-5c88-9b6d-6eec2cd317a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D7",
+                    "pos": {
+                        "x": 97.47358,
+                        "y": 112.701169
+                    },
+                    "uuid": "b6ce145b-4151-58c2-bb2a-95c43d4c1047"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint D8",
+                    "pos": {
+                        "x": 107.194635,
+                        "y": 110.767531
+                    },
+                    "uuid": "a1fd6ea2-1c94-5cea-a178-f537363d489b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint W1",
+                    "pos": {
+                        "x": 103.248179,
+                        "y": 87.877631
+                    },
+                    "uuid": "45cc9991-d548-5e3a-afb2-35d5d51e6215"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint W2",
+                    "pos": {
+                        "x": 101.638104,
+                        "y": 87.557367
+                    },
+                    "uuid": "21c5606c-a63a-5c69-b340-2671d99a69f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint W3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 87.45
+                    },
+                    "uuid": "57244d24-fa52-5586-a882-7535acd94b8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint W4",
+                    "pos": {
+                        "x": 98.361896,
+                        "y": 87.557367
+                    },
+                    "uuid": "9b93100f-364c-5d6a-af9d-6d45046e9c8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'R20F'.",
+            "items": [
+                {
+                    "description": "Footprint W5",
+                    "pos": {
+                        "x": 96.751821,
+                        "y": 87.877631
+                    },
+                    "uuid": "3f040fff-9e92-5f3e-a583-350fbc0b6488"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

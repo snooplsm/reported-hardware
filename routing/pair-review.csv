@@ -1,0 +1,25 @@
+board,positive,negative,mm_p,mm_n,delta_mm,vias_p,vias_n,layers_p,layers_n
+host-cube,CAM_CLK_P,CAM_CLK_N,25.036,25.703,0.667,2,2,B.Cu In2.Cu,In2.Cu
+host-cube,CAM_D0_P,CAM_D0_N,22.746,23.378,0.631,2,2,In2.Cu,B.Cu In2.Cu
+host-cube,CAM_D1_P,CAM_D1_N,31.042,29.115,1.927,2,2,B.Cu In2.Cu,B.Cu In2.Cu
+host-cube,USB_DP,USB_DM,17.093,13.37,3.723,2,2,B.Cu F.Cu In7.Cu,F.Cu In7.Cu
+host-cube,PROG_DP,PROG_DM,5.349,4.701,0.649,3,2,F.Cu In6.Cu In7.Cu,F.Cu In7.Cu
+host-cube,MODEM_DP,MODEM_DM,15.175,14.613,0.563,2,2,In7.Cu,In7.Cu
+camera-cube,CAM_CLK_P,CAM_CLK_N,3.681,3.681,0.0,1,1,B.Cu F.Cu,B.Cu F.Cu
+camera-cube,CAM_D0_P,CAM_D0_N,3.681,3.681,0.0,1,1,B.Cu F.Cu,B.Cu F.Cu
+camera-cube,CAM_D1_P,CAM_D1_N,4.871,3.681,1.19,1,1,B.Cu F.Cu,B.Cu F.Cu
+host-stacked,CAM_CLK_P,CAM_CLK_N,15.507,13.479,2.028,2,2,F.Cu In2.Cu,In2.Cu
+host-stacked,CAM_D0_P,CAM_D0_N,18.085,17.1,0.984,2,2,F.Cu In2.Cu,In2.Cu
+host-stacked,CAM_D1_P,CAM_D1_N,11.45,10.435,1.015,3,3,F.Cu In2.Cu In3.Cu,B.Cu In2.Cu In3.Cu
+host-stacked,USB_DP,USB_DM,28.883,31.046,2.163,3,2,F.Cu In6.Cu In7.Cu,In7.Cu
+host-stacked,PROG_DP,PROG_DM,3.425,4.13,0.705,2,2,In7.Cu,In7.Cu
+host-stacked,MODEM_DP,MODEM_DM,4.358,4.28,0.078,2,2,In7.Cu,In7.Cu
+host-original,CAM_CLK_P,CAM_CLK_N,15.507,13.479,2.028,2,2,F.Cu In2.Cu,In2.Cu
+host-original,CAM_D0_P,CAM_D0_N,18.085,17.1,0.984,2,2,F.Cu In2.Cu,In2.Cu
+host-original,CAM_D1_P,CAM_D1_N,11.45,10.435,1.015,3,3,F.Cu In2.Cu In3.Cu,B.Cu In2.Cu In3.Cu
+host-original,USB_DP,USB_DM,28.883,31.046,2.163,3,2,F.Cu In6.Cu In7.Cu,In7.Cu
+host-original,PROG_DP,PROG_DM,3.425,4.13,0.705,2,2,In7.Cu,In7.Cu
+host-original,MODEM_DP,MODEM_DM,4.358,4.28,0.078,2,2,In7.Cu,In7.Cu
+camera-cylinder,CAM_CLK_P,CAM_CLK_N,9.005,9.055,0.05,1,1,B.Cu F.Cu,B.Cu F.Cu
+camera-cylinder,CAM_D0_P,CAM_D0_N,9.248,9.36,0.112,1,1,B.Cu F.Cu,B.Cu F.Cu
+camera-cylinder,CAM_D1_P,CAM_D1_N,9.322,9.205,0.117,1,1,B.Cu F.Cu,B.Cu F.Cu

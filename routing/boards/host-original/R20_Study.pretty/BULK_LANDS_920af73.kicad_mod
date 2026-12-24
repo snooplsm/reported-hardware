@@ -1,0 +1,70 @@
+(footprint "BULK_LANDS_920af73"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C300"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "9a6dff12-e349-40f4-9160-31dad5065b40")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "470u 35V positive 1 remote can"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07adb2be-ae6a-4a29-973d-bb0da883a1b9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e5bdaf99-3c49-40eb-a36e-c2c5f516c68f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8848049d-adde-4435-a424-8ef8b2ad6068")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at -2.5 0)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "bee0f9e9-e180-4030-9180-c69290d5a07e")
+	)
+	(pad "2" smd rect
+		(at 2.5 0)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "f12ecdd2-4975-4baf-8e91-c776e02bd307")
+	)
+	(embedded_fonts no)
+)

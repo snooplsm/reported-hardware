@@ -1,0 +1,112 @@
+{
+  "host-cube": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "In7.Cu",
+      "In8.Cu",
+      "B.Cu"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "opens": 0,
+    "single": [],
+    "pads": 901,
+    "vias": 548,
+    "tracks": 1311
+  },
+  "camera-cube": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "B.Cu"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "opens": 0,
+    "single": [],
+    "pads": 198,
+    "vias": 151,
+    "tracks": 493
+  },
+  "host-stacked": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "In7.Cu",
+      "In8.Cu",
+      "B.Cu"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "opens": 0,
+    "single": [],
+    "pads": 901,
+    "vias": 554,
+    "tracks": 1287
+  },
+  "host-original": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "In7.Cu",
+      "In8.Cu",
+      "B.Cu"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "opens": 0,
+    "single": [],
+    "pads": 901,
+    "vias": 553,
+    "tracks": 1320
+  },
+  "camera-cylinder": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "B.Cu"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "opens": 0,
+    "single": [],
+    "pads": 198,
+    "vias": 144,
+    "tracks": 496
+  },
+  "ring": {
+    "layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "errors": 0,
+    "warnings": 13,
+    "opens": 0,
+    "single": [],
+    "pads": 37,
+    "vias": 8,
+    "tracks": 238
+  }
+}

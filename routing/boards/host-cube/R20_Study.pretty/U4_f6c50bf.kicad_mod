@@ -1,0 +1,112 @@
+(footprint "U4_f6c50bf"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "U4"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "a3ecae83-e723-4836-b3d0-928b688a7be4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "VIOT-1SIM-MFF2-NA"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3e4860c8-6a0f-4285-ae04-dded00a9f991")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c5659603-529d-4b2e-9033-6a02c15c66a1")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8ba25436-9a10-43f9-84b2-a79ad7ab8f79")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at -2.68 -1.905)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "4c2357c5-ecd8-4ebb-b5c3-1b2acd32dbbc")
+	)
+	(pad "2" smd rect
+		(at -2.68 -0.635)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "ccb05aba-edc6-42c8-a00c-ea177286b0df")
+	)
+	(pad "3" smd rect
+		(at -2.68 0.635)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "f5dde3ae-536a-4242-bf55-4772aa34ade3")
+	)
+	(pad "4" smd rect
+		(at -2.68 1.905)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "9bef8a5c-7373-4348-8564-fedba9200af1")
+	)
+	(pad "5" smd rect
+		(at 2.68 1.905)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "3fd10b7d-3e5b-432d-b2c0-d8a3917182bf")
+	)
+	(pad "6" smd rect
+		(at 2.68 0.635)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "0c2ace64-1d85-4a55-8cd8-8cbc2814bbcc")
+	)
+	(pad "7" smd rect
+		(at 2.68 -0.635)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "ea38f6eb-16a9-4aa5-9b7c-04e214accf8a")
+	)
+	(pad "8" smd rect
+		(at 2.68 -1.905)
+		(size 1 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "c6e5201f-eedb-482d-a7b0-3ca0f6f883bc")
+	)
+	(embedded_fonts no)
+)

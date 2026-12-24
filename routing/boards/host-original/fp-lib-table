@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "R20_Study")(type "KiCad")(uri "${KIPRJMOD}/R20_Study.pretty")(options "")(descr "R20 routing study"))
+)

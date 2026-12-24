@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e3c">
+<title>R20 · Copper layers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f6;color:#133341;font:16px/1.48 system-ui,sans-serif}
+header{background:#102e3c}nav,main{max-width:1220px;margin:auto;padding:0 clamp(13px,3.6vw,42px)}
+nav,.top,.tools,.buttons,.stats,.file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav{padding-block:12px;justify-content:space-between}nav a{color:#d6f7f1;text-decoration:none}
+nav strong{color:white}a{color:#00695c;text-underline-offset:3px}
+a,button,select{font-size:14px;font-weight:620}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+h2{font-size:18px;letter-spacing:-.025em}
+.top{margin:19px 0 13px;justify-content:space-between;gap:6px}
+.top span{background:#ffe9be;color:#6a3b01;padding:5px 10px;border-radius:5px;font-weight:650;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px}
+.panel,aside{background:#fff;border:1px solid #c7d6d9;border-radius:14px;min-width:0}
+.panel{overflow:hidden;align-self:start}
+.tools,.bottom{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:13px;gap:7px}
+.tools{background:#f9fbfc;border-bottom:1px solid #dfe7ea}
+.tools select:first-child{flex:2}select{max-width:100%;border:1px solid #a8c1c5;background:white;padding:10px 5px;border-radius:7px;min-width:0;flex:1;color:#133341}
+button,.file a{cursor:pointer;padding:10px 13px;border:1px solid #c0d4d8;border-radius:7px;background:#fff;color:#173c48;text-decoration:none}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e87728}
+.buttons{gap:6px}button{min-width:43px;padding:6px 10px;font-size:18px;height:39px}
+#fit{font-size:14px}button:disabled{color:#91a5ac;cursor:auto}
+.bottom{border-top:1px solid #dfe7ea}#plot{height:clamp(330px,57vh,650px);overflow:auto;overscroll-behavior:contain}
+img{display:block;object-fit:contain;width:100%;height:100%;padding:12px}
+aside{padding:19px;align-self:start}aside>*+*{margin-top:13px}
+p,footer{color:#44606c;font-size:14px}#limit{padding:12px;border-radius:7px;background:#fff4dc;color:#69400a}
+.stats{justify-content:space-between;gap:5px}.stats span{font-size:12px;color:#44606c}.stats b{display:block;font-size:22px;color:#133341}
+.file{gap:6px}.file a:first-child{background:#006c60;color:white;border-color:#006c60}
+footer{padding:18px 0 40px}.minor{font-size:13px}#single{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:840px){.grid{grid-template-columns:1fr;gap:12px}.tools select:first-child{flex:auto;width:100%}#plot{height:min(90vw,53vh)}.tools,.bottom{padding:9px}.top{margin:12px 0}aside{padding:14px}aside>*+*{margin-top:9px}.file a{padding:10px}.top span{font-size:12px}nav a{font-size:13px}nav{gap:5px}}
+</style>
+</head>
+<body>
+<header><nav><strong>R20</strong><a href="../">3D case</a><a href="../pcb/">Placement</a><a href="https://github.com/snooplsm/reported-hardware/tree/main/routing">Source ↗</a></nav></header>
+<main>
+<div class="top"><h1>Copper layers</h1><span>Draft · Do not fabricate</span></div>
+<div class="grid">
+<div class="panel">
+<div class="tools">
+<select id="board" aria-label="Choose board">
+<option value="host-cube">Main board · Both cubes</option>
+<option value="camera-cube">Camera · Both cubes</option>
+<option value="host-stacked">Main board · Stacked cylinder</option>
+<option value="host-original">Main board · Original cylinder</option>
+<option value="camera-cylinder">Camera · Both cylinders</option>
+<option value="ring">IR ring · All models</option>
+</select>
+<select id="layer" aria-label="Copper layer"></select>
+</div>
+<div id="plot"><img id="diagram" alt="Loading copper plot"></div>
+<div class="bottom"><div class="buttons"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div><a id="full">Open SVG ↗</a></div>
+</div>
+<aside aria-live="polite">
+<h2 id="title">Design review</h2>
+<p id="limit"></p>
+<div class="file"><a id="download" download>KiCad board ↓</a><a id="project" download>Project ↓</a></div>
+<p class="minor">On Android, open the board in <a href="https://play.google.com/store/apps/details?id=aromisoft.android.product.kicadlite">EZViewer</a>. For desktop checks, <a href="https://github.com/snooplsm/reported-hardware/archive/refs/heads/main.zip">get the full project</a> with its libraries.</p>
+<div class="stats"><span><b id="tracks"></b>Segments</span><span><b id="vias"></b>Vias</span><span><b id="pads"></b>Pads</span></div>
+<h2>KiCad checks</h2>
+<p id="counts"></p>
+<p id="single" class="minor"></p>
+<p class="minor">Checks cover assigned pads only. Missing components, signal timing and power integrity require separate review.</p>
+<div class="file"><a id="drc">Report</a><a id="nets" download>Nets ↓</a><a id="map" download>Pads ↓</a></div>
+</aside>
+</div>
+<details style="margin:18px 0 0;background:white;border:1px solid #c7d6d9;border-radius:12px;padding:16px">
+<summary style="cursor:pointer;font-weight:650">How the camera, processor and radios connect</summary>
+<p style="margin:12px 0"><b>OV9284 → MIPI CSI-2 → RV1106G3</b><br>Two data lanes and a clock carry images through J20. The processor would run detection and recognition locally. The sensor land pattern is still pending.</p>
+<p><b>Processor ↔ 16 GB eMMC</b><br>The flash holds the software and queued uploads. Its eight data lines are separate from the Wi-Fi bus.</p>
+<p style="margin:12px 0"><b>Processor → SDIO → ESP32-C6 → Wi-Fi</b><br><b>Processor → USB → Quectel EG915Q-NA → LTE</b><br>The modem has a soldered SIM and a separate GNSS antenna. The planned software would prefer Wi-Fi, use LTE if the server cannot be reached and retry queued uploads. The camera uses no USB cable.</p>
+<p><a href="pair-review.csv">Pair lengths ↓</a> · <a href="../thermal/">Estimate heat ↗</a></p>
+</details>
+<footer>View from the front through the board. All layers share the same orientation. Use + to enlarge the traces, then scroll to inspect. <a href="https://github.com/snooplsm/reported-hardware/blob/main/routing/README.md">Read the design limits ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), board=el('board'), layer=el('layer'), plot=el('plot'), img=el('diagram');
+const opts=new URLSearchParams(location.search);
+if([...board.options].some(o=>o.value===opts.get('board')))board.value=opts.get('board');
+let factor=1,data;
+function zoom(n){
+ const x=(plot.scrollLeft+plot.clientWidth/2)/factor, y=(plot.scrollTop+plot.clientHeight/2)/factor;
+ factor=n; img.style.width=img.style.height=(factor*100)+'%';
+ plot.scrollLeft=x*factor-plot.clientWidth/2;plot.scrollTop=y*factor-plot.clientHeight/2;
+ el('out').disabled=n<=1;el('plus').disabled=n>=8;
+}
+el('out').onclick=()=>zoom(factor/2);el('fit').onclick=()=>zoom(1);el('plus').onclick=()=>zoom(factor*2);
+function render(reset=false){
+ if(reset)zoom(1);
+ img.src=el('full').href='boards/'+board.value+'/'+layer.value+'.svg';
+ img.alt=board.selectedOptions[0].text+' · '+layer.selectedOptions[0].text;
+ history.replaceState(null,'','?board='+board.value+'&layer='+layer.value);
+}
+function choose(first=false){
+ const key=board.value,r=data[key],ring=key==='ring',cam=key.startsWith('camera'),d='boards/'+key+'/';
+ layer.replaceChildren();
+ const names=ring?['Front','Back']:cam?['Front','GND','Signals','Signals','GND','Back']:['Front','GND','Signals','Signals','3.3 V','3.8 V','Signals','Signals','GND','Back'];
+ r.layers.forEach((s,i)=>layer.add(new Option('L'+(i+1)+' · '+names[i],s)));
+ if(first&&r.layers.includes(opts.get('layer')))layer.value=opts.get('layer');
+ el('title').textContent=(cam?'Ø34.2 mm':ring?'Infrared ring':key==='host-cube'?'50 × 38 mm':key==='host-stacked'?'28 × 73.3 mm':'28 × 90.3 mm')+' · '+r.layers.length+' layers';
+ el('limit').textContent=ring?'Keep IR disabled pending electrical, thermal and optical safety tests.':cam?'U2 sensor pinout pending. The pads at the center are fixture targets. The sensor is absent.':'Four processor supply rails still lack regulators. Input protection, timing and RF need review.';
+ el('download').href=ring?'../rev-f/R20-F-ring.kicad_pcb':d+key+'.kicad_pcb';
+ el('project').hidden=el('nets').hidden=ring;
+ el('project').href=d+key+'.kicad_pro';el('nets').href=d+'nets.csv';el('map').href=ring?'../rev-f/ring-pins.csv':d+'pads.csv';
+ el('drc').href=d+'drc.json';
+ for(let id of ['tracks','vias','pads'])el(id).textContent=r[id].toLocaleString();
+ el('counts').textContent=r.errors+' rule errors · '+r.opens+' opens · '+r.warnings+' warnings';
+ el('single').textContent=r.single.length?'Single-pad nets · '+r.single.join(', '):'No single-pad nets in this layout.';
+ render(true);
+}
+fetch('reports.json').then(r=>r.json()).then(d=>{data=d;choose(true);board.onchange=()=>choose();layer.onchange=()=>render()}).catch(()=>{el('limit').textContent='Unable to load the board data. Reload the page or open Source above.'});
+</script>
+</body>
+</html>
