@@ -1,0 +1,9 @@
+Bench models only. Millimetres. Camera z=6.5875, boot end z=76.5875 from rear of grille.
+Cradle 61.25 cm3, keeper 3.70 cm3.
+Solid equivalent at 1.13 g/cm3 = 73.4 g printed parts.
+No allowance for support, shims, threads, tolerances, thermal expansion, aiming or elastic deformation.
+Nominal metal threads represented as envelopes, drive recesses symbolic. STL units mm.
+A with reference cube and generic grille, 141 solids. STEP readback count, validity and volume passed.
+A nominal pairs incl. camera as one group 378. No intersection above 1e-5 mm3. Outer aluminum 25.2 g at 2.70 g/cm3.
+B with reference cube and generic grille, 145 solids. STEP readback count, validity and volume passed.
+B nominal pairs incl. camera as one group 496. No intersection above 1e-5 mm3. Outer aluminum 21.4 g at 2.70 g/cm3.

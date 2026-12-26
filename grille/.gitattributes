@@ -1,0 +1,4 @@
+*.pdf binary
+*.stl -text -whitespace
+*.jpg binary
+*.mp4 binary

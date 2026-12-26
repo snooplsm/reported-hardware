@@ -26,16 +26,20 @@
     #notice { position: absolute; inset: 0; background: #f0f5f7; text-align: center; padding: 10vh 16px; overflow: auto }
     #notice img { width: min(94%, 620px); display: block; margin: 16px auto; border-radius: 12px }
     [hidden] { display: none }
-    @media (max-width: 530px) {
+    @media (max-width: 630px) {
       nav { padding-block: 5px }
       nav a { padding: 10px 8px; font-size: 13px; gap: 5px }
       nav a:last-child { padding-inline: 4px }
       svg { width: 17px; height: 17px }
     }
-    @media (max-width: 455px) {
+    @media (max-width: 540px) {
       nav { gap: 2px; padding-inline: 8px }
       nav a { padding-inline: 7px; white-space: nowrap }
       nav a svg { display: none }
+    }
+    @media (max-width: 385px) {
+      nav a { font-size: 12px; padding-inline: 4px }
+      nav { padding-inline: 4px; justify-content: space-between }
     }
   </style>
 </head>
@@ -49,6 +53,10 @@
       <a id="cylinders" href="?model=cylinders">
         <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3.5"/><path d="M4.5 6v12c0 4.7 15 4.7 15 0V6"/></svg>
         Cylinders
+      </a>
+      <a href="grille/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 5v14M18 5v14"/><circle cx="12" cy="12" r="3.5"/></svg>
+        Grille
       </a>
       <a id="pcb" href="pcb/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
